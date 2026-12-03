@@ -1044,6 +1044,7 @@ export const definitions: DefinitionWithExtend[] = [
         vendor: "Sunricher",
         description: "Zigbee 8 button wall switch",
         extend: [
+            m.deviceEndpoints({endpoints: {"1": 1, "2": 2, "3": 3, "4": 4}}),
             m.commandsOnOff({
                 endpointNames: ["1", "2", "3", "4"],
             }),
@@ -1054,7 +1055,6 @@ export const definitions: DefinitionWithExtend[] = [
             }),
         ],
         whiteLabel: [{vendor: "Sunricher", model: "SR-ZG9001NK8-DIM"}],
-        meta: {multiEndpoint: true},
     },
     {
         zigbeeModel: ["ZGRC-KEY-008"],
@@ -1969,6 +1969,13 @@ export const definitions: DefinitionWithExtend[] = [
         extend: [m.light({configureReporting: true}), m.electricityMeter(), sunricher.extend.minimumPWM()],
     },
     {
+        fingerprint: [{modelID: "HK-LN-SOCKET-A", manufacturerName: "Sunricher"}],
+        model: "SR-ZG9021A",
+        vendor: "Sunricher",
+        description: "Smart plug with power monitoring and temperature measurement",
+        extend: [m.onOff(), m.electricityMeter(), m.temperature()],
+    },
+    {
         zigbeeModel: ["HK-SENSOR-4IN1-A"],
         model: "HK-SENSOR-4IN1-A",
         vendor: "Sunricher",
@@ -1976,7 +1983,7 @@ export const definitions: DefinitionWithExtend[] = [
         extend: [m.battery({dontDividePercentage: true}), m.identify(), m.occupancy(), m.temperature(), m.humidity(), m.illuminance()],
     },
     {
-        zigbeeModel: ["SR-ZG9023A-EU"],
+        zigbeeModel: ["SR-ZG9023A-EU", "HK-LN-SOCKET-EU"],
         model: "SR-ZG9023A-EU",
         vendor: "Sunricher",
         description: "4 ports switch with 2 usb ports (no metering)",
